@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
 
         // Prototype 2: fee rules, simulated payments, held messages and the ledger
         Route::resource('fee-rules', FeeRuleController::class)->only(['index', 'create', 'store']);
+        Route::post('fee-rules/{feeRule}/end', [FeeRuleController::class, 'end'])->name('fee-rules.end');
 
         Route::get('payments/simulate', [PaymentSimulatorController::class, 'create'])->name('payments.create');
         Route::post('payments/simulate', [PaymentSimulatorController::class, 'store'])->name('payments.store');

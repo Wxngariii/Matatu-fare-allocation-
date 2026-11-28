@@ -3,16 +3,20 @@
 @section('title', 'Crew dashboard')
 
 @section('content')
-<h1 class="h4 mb-3">My vehicle</h1>
+<div class="hero mb-4">
+    <h1>Hello, {{ auth()->user()->name }}</h1>
+    <p>
+        @if ($vehicle)
+            My vehicle: {{ $vehicle->plate_number }} &middot; Pochi la Biashara {{ $vehicle->pochi_number }}
+        @else
+            My vehicle: none assigned yet
+        @endif
+    </p>
+</div>
 
 @if ($vehicle === null)
     <div class="alert alert-info">You are not assigned to a vehicle yet.</div>
 @else
-    <div class="card mb-3"><div class="card-body">
-        <p class="mb-1"><strong>Plate number:</strong> {{ $vehicle->plate_number }}</p>
-        <p class="mb-0"><strong>Pochi la Biashara number:</strong> {{ $vehicle->pochi_number }}</p>
-    </div></div>
-
     <form method="GET" action="{{ route('dashboard') }}" class="row g-2 align-items-end mb-3">
         <div class="col-8 col-md-4">
             <label class="form-label" for="date">Collections for</label>
@@ -23,23 +27,17 @@
         </div>
     </form>
 
-    <div class="row g-3 mb-3">
+    <div class="row g-3 mb-4">
         <div class="col-6">
-            <div class="card text-center"><div class="card-body">
-                <div class="h4 mb-0">KES {{ number_format((float) $total, 2) }}</div>
-                <div class="text-muted small">Collected on {{ $date->format('d M Y') }}</div>
-            </div></div>
+            @include('partials.stat-card', ['icon' => 'cash-stack', 'value' => 'KES ' . number_format((float) $total, 2), 'label' => 'Collected on ' . $date->format('d M Y')])
         </div>
         <div class="col-6">
-            <div class="card text-center"><div class="card-body">
-                <div class="h4 mb-0">{{ $transactions->count() }}</div>
-                <div class="text-muted small">Payments</div>
-            </div></div>
+            @include('partials.stat-card', ['icon' => 'people', 'value' => $transactions->count(), 'label' => 'Payments', 'tone' => 'blue'])
         </div>
     </div>
 
     <div class="card"><div class="table-responsive">
-        <table class="table table-sm mb-0">
+        <table class="table mb-0">
             <thead><tr><th>M-Pesa code</th><th>Time</th><th class="text-end">Amount (KES)</th></tr></thead>
             <tbody>
             @forelse ($transactions as $transaction)

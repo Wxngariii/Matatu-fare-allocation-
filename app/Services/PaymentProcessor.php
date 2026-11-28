@@ -136,28 +136,13 @@ class PaymentProcessor
     }
 
     /**
-     * Find the fee rule in force on the payment date. A rule for the vehicle
-     * comes first, then the Sacco-wide rule. The most recent start date wins.
+     * Find the fee rule to use for a payment. A rule for the vehicle comes first,
+     * then the Sacco-wide rule. Ended rules are never used.
      */
     private function findActiveRule(Vehicle $vehicle, Carbon $time): ?FeeRule
     {
-        $date = $time->toDateString();
-
-        $inForce = FeeRule::where('sacco_id', $vehicle->sacco_id)
-            ->whereDate('effective_from', '<=', $date)
-            ->where(function ($query) use ($date) {
-                $query->whereNull('effective_to')->orWhereDate('effective_to', '>=', $date);
-            });
-
-        $rule = (clone $inForce)
-            ->where('vehicle_id', $vehicle->id)
-            ->orderByDesc('effective_from')
-            ->first();
-
-        return $rule ?? (clone $inForce)
-            ->whereNull('vehicle_id')
-            ->orderByDesc('effective_from')
-            ->first();
+        return FeeRule::winningRule($vehicle->sacco_id, $vehicle->id, $time)
+            ?? FeeRule::winningRule($vehicle->sacco_id, null, $time);
     }
 
     /**
