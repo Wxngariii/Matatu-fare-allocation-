@@ -2,24 +2,30 @@
 
 namespace Database\Seeders;
 
+use App\Models\Sacco;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Create one Sacco and its administrator so there is someone to log in as.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $sacco = Sacco::firstOrCreate(
+            ['name' => 'Demo Sacco'],
+            ['settlement_interval' => 'weekly']
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@sacco.test'],
+            [
+                'name' => 'Sacco Administrator',
+                'password' => 'password',
+                'role' => 'admin',
+                'sacco_id' => $sacco->id,
+            ]
+        );
     }
 }
