@@ -25,7 +25,12 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.payments.create') }}">Payments</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.held.index') }}">Held messages</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.ledger.index') }}">Ledger</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.statements.index') }}">Statements</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.settlements.index') }}">Settlements</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.sacco.edit') }}">Sacco settings</a></li>
+                    @elseif (auth()->user()->isOwner())
+                        <li class="nav-item"><a class="nav-link" href="{{ route('owner.ledger') }}">Ledger</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('owner.statements') }}">Statements</a></li>
                     @endif
                 </ul>
                 <span class="navbar-text me-3">

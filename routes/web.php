@@ -7,9 +7,14 @@ use App\Http\Controllers\Admin\LedgerController;
 use App\Http\Controllers\Admin\OwnerController;
 use App\Http\Controllers\Admin\PaymentSimulatorController;
 use App\Http\Controllers\Admin\SaccoController;
+use App\Http\Controllers\Admin\SettlementController as AdminSettlementController;
+use App\Http\Controllers\Admin\StatementController as AdminStatementController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Owner\LedgerController as OwnerLedgerController;
+use App\Http\Controllers\Owner\SettlementController as OwnerSettlementController;
+use App\Http\Controllers\Owner\StatementController as OwnerStatementController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
@@ -45,5 +50,20 @@ Route::middleware('auth')->group(function () {
         Route::post('held-messages/{heldMessage}/dismiss', [HeldMessageController::class, 'dismiss'])->name('held.dismiss');
 
         Route::get('ledger', [LedgerController::class, 'index'])->name('ledger.index');
+
+        // Prototype 3: statements and settlements
+        Route::get('statements', [AdminStatementController::class, 'index'])->name('statements.index');
+        Route::post('statements/generate', [AdminStatementController::class, 'generate'])->name('statements.generate');
+
+        Route::get('settlements', [AdminSettlementController::class, 'index'])->name('settlements.index');
+        Route::post('settlements/{settlement}/confirm', [AdminSettlementController::class, 'confirm'])->name('settlements.confirm');
+        Route::post('settlements/{settlement}/reject', [AdminSettlementController::class, 'reject'])->name('settlements.reject');
+    });
+
+    // Pages only owners can open
+    Route::middleware(EnsureRole::class . ':owner')->prefix('owner')->name('owner.')->group(function () {
+        Route::get('ledger', [OwnerLedgerController::class, 'index'])->name('ledger');
+        Route::get('statements', [OwnerStatementController::class, 'index'])->name('statements');
+        Route::post('statements/{statement}/settle', [OwnerSettlementController::class, 'store'])->name('settlements.store');
     });
 });
