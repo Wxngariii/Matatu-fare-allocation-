@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CrewMember;
+use App\Models\HeldMessage;
 use App\Models\Owner;
 use App\Models\Vehicle;
 use Illuminate\View\View;
@@ -24,6 +25,7 @@ class DashboardController extends Controller
                 'vehicleCount' => Vehicle::where('sacco_id', $saccoId)->count(),
                 'ownerCount' => Owner::whereHas('user', fn ($q) => $q->where('sacco_id', $saccoId))->count(),
                 'crewCount' => CrewMember::whereHas('user', fn ($q) => $q->where('sacco_id', $saccoId))->count(),
+                'heldCount' => HeldMessage::where('review_status', 'pending')->count(),
             ]);
         }
 

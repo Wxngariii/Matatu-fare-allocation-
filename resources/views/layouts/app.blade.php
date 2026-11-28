@@ -21,6 +21,10 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.owners.index') }}">Owners</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.vehicles.index') }}">Vehicles</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.crew.index') }}">Crew</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.fee-rules.index') }}">Fee rules</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.payments.create') }}">Payments</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.held.index') }}">Held messages</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.ledger.index') }}">Ledger</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.sacco.edit') }}">Sacco settings</a></li>
                     @endif
                 </ul>
@@ -40,6 +44,9 @@
 <main class="container py-4">
     @if (session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+    @if (session('warning'))
+        <div class="alert alert-warning">{{ session('warning') }}</div>
     @endif
 
     @yield('content')

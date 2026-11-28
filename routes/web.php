@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\CrewController;
+use App\Http\Controllers\Admin\FeeRuleController;
+use App\Http\Controllers\Admin\HeldMessageController;
+use App\Http\Controllers\Admin\LedgerController;
 use App\Http\Controllers\Admin\OwnerController;
+use App\Http\Controllers\Admin\PaymentSimulatorController;
 use App\Http\Controllers\Admin\SaccoController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\AuthController;
@@ -28,5 +32,18 @@ Route::middleware('auth')->group(function () {
         Route::resource('owners', OwnerController::class)->only(['index', 'create', 'store']);
         Route::resource('vehicles', VehicleController::class)->only(['index', 'create', 'store']);
         Route::resource('crew', CrewController::class)->only(['index', 'create', 'store']);
+
+        // Prototype 2: fee rules, simulated payments, held messages and the ledger
+        Route::resource('fee-rules', FeeRuleController::class)->only(['index', 'create', 'store']);
+
+        Route::get('payments/simulate', [PaymentSimulatorController::class, 'create'])->name('payments.create');
+        Route::post('payments/simulate', [PaymentSimulatorController::class, 'store'])->name('payments.store');
+        Route::post('payments/generate', [PaymentSimulatorController::class, 'generate'])->name('payments.generate');
+
+        Route::get('held-messages', [HeldMessageController::class, 'index'])->name('held.index');
+        Route::post('held-messages/{heldMessage}/assign', [HeldMessageController::class, 'assign'])->name('held.assign');
+        Route::post('held-messages/{heldMessage}/dismiss', [HeldMessageController::class, 'dismiss'])->name('held.dismiss');
+
+        Route::get('ledger', [LedgerController::class, 'index'])->name('ledger.index');
     });
 });
