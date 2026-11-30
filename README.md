@@ -36,8 +36,8 @@ Node.js is **not** needed.
 
 1. **Get the code**
    ```
-   git clone <REPOSITORY-LINK>
-   cd <PROJECT-FOLDER>
+   git clone https://github.com/Wxngariii/matatu-fare-allocation-.git
+   cd matatu-fare-allocation
    ```
 
 2. **Install the PHP packages**
@@ -94,8 +94,8 @@ steps 6:
 | Role | Email | Password |
 | --- | --- | --- |
 | Sacco administrator | admin@sacco.test | password |
-| Vehicle owner | OWNER-EMAIL | OWNER-PASSWORD |
-| Crew | CREW-EMAIL | CREW-PASSWORD |
+| Vehicle owner | owner1@test.com | Owner1@test |
+| Crew | crew1@test.com | crew1@test.com |
 
 The administrator account is created by `php artisan migrate --seed`. The owner and crew accounts
 are in the sample database file, or can be created by the administrator from the **People** menu.
