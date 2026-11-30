@@ -29,10 +29,10 @@
     <h2 class="h6">My vehicles</h2>
     <div class="card mb-4"><div class="table-responsive">
         <table class="table mb-0">
-            <thead><tr><th>Plate number</th><th>Pochi la Biashara number</th></tr></thead>
+            <thead><tr><th>Plate number</th><th>Pochi la Biashara number</th><th></th></tr></thead>
             <tbody>
             @foreach ($vehicles as $vehicle)
-                <tr><td class="fw-semibold">{{ $vehicle->plate_number }}</td><td>{{ $vehicle->pochi_number }}</td></tr>
+                <tr><td class="fw-semibold">{{ $vehicle->plate_number }}</td><td>{{ $vehicle->pochi_number }}</td><td class="text-end"><a href="{{ route('vehicles.card', $vehicle) }}" class="btn btn-outline-dark btn-sm"><i class="bi bi-qr-code me-1"></i>Payment card</a></td></tr>
             @endforeach
             </tbody>
         </table>

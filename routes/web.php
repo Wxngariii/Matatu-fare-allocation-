@@ -15,10 +15,12 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Owner\LedgerController as OwnerLedgerController;
 use App\Http\Controllers\Owner\SettlementController as OwnerSettlementController;
 use App\Http\Controllers\Owner\StatementController as OwnerStatementController;
+use App\Http\Controllers\VehicleCardController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('dashboard'));
+// Visitors see the home page, logged-in users go straight to their dashboard
+Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : view('landing'))->name('home');
 
 // Login and logout
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
@@ -28,6 +30,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // Pages for any logged-in user
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/vehicles/{vehicle}/card', [VehicleCardController::class, 'show'])->name('vehicles.card');
 
     // Pages only the Sacco administrator can open
     Route::middleware(EnsureRole::class . ':admin')->prefix('admin')->name('admin.')->group(function () {
