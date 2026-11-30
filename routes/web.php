@@ -17,18 +17,19 @@ use App\Http\Controllers\Owner\SettlementController as OwnerSettlementController
 use App\Http\Controllers\Owner\StatementController as OwnerStatementController;
 use App\Http\Controllers\VehicleCardController;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Support\Facades\Route;
 
 // Visitors see the home page, logged-in users go straight to their dashboard
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : view('landing'))->name('home');
 
 // Login and logout
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
-Route::post('/login', [AuthController::class, 'login'])->middleware('guest');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware(['guest', PreventBackHistory::class]);
+Route::post('/login', [AuthController::class, 'login'])->middleware(['guest', PreventBackHistory::class]);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware(['auth', PreventBackHistory::class]);
 
 // Pages for any logged-in user
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', PreventBackHistory::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/vehicles/{vehicle}/card', [VehicleCardController::class, 'show'])->name('vehicles.card');
 

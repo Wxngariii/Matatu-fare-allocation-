@@ -214,5 +214,23 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 1. When Log out is clicked, hide the page straight away. The browser keeps a snapshot of the
+    //    page it is leaving, so this makes the snapshot blank and the old page cannot flash up later.
+    document.querySelectorAll('form[action$="/logout"]').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            document.documentElement.style.visibility = 'hidden';
+        });
+    });
+
+    // 2. If the browser still brings a page back from its back/forward memory, hide it and reload it
+    //    so the server decides what to show (the login page, if the user has logged out).
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            document.documentElement.style.visibility = 'hidden';
+            window.location.reload();
+        }
+    });
+</script>
 </body>
 </html>
