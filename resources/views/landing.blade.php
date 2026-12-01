@@ -11,66 +11,76 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        
         :root {
-            --brand: #0b6e4f; --brand-dark: #07503a; --brand-soft: #e3f2ec;
-            --accent: #f5a524; --ink: #1c2b33; --muted: #6b7c85;
+            --brand: #5b46b5;
+            --brand-dark: #291663;
+            --brand-soft: #ede9fe;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --ink: #14161f;
+            --muted: #646a7d;
             --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
             --bs-body-color: var(--ink);
+            --bs-border-radius: 4px;
+            --bs-border-radius-pill: 4px;
         }
         html { scroll-behavior: smooth; }
         body { background: #fff; }
 
         .top-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 1.1rem 0; }
         .top-nav .brand { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-        .top-nav .brand i { color: var(--accent); }
+        .top-nav .brand i { color: #93c5fd; }
         .top-nav a.link { color: rgba(255,255,255,.85); text-decoration: none; margin-right: 1.4rem; font-size: .95rem; }
         .top-nav a.link:hover { color: #fff; }
 
         .hero-wrap {
             background:
-                radial-gradient(circle at 15% 20%, rgba(255,255,255,.08) 0, transparent 35%),
-                radial-gradient(circle at 85% 80%, rgba(245,165,36,.18) 0, transparent 35%),
-                linear-gradient(135deg, #052e22 0%, #0b6e4f 60%, #0f9d71 100%);
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,.07) 0, transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(59,130,246,.22) 0, transparent 40%),
+                linear-gradient(135deg, #1b0e45 0%, var(--brand-dark) 55%, var(--brand) 100%);
             color: #fff; padding: 8rem 0 5.5rem; position: relative; overflow: hidden;
         }
         .hero-wrap h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
-        .hero-wrap h1 span { color: var(--accent); }
-        .hero-wrap .lead { color: rgba(255,255,255,.82); max-width: 34rem; }
-        .btn-accent { background: var(--accent); border: 0; color: #2b1d00; font-weight: 700; border-radius: 12px; padding: .8rem 1.6rem; }
-        .btn-accent:hover { background: #ffb73d; color: #2b1d00; }
-        .btn-glass { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 12px; padding: .8rem 1.6rem; font-weight: 500; }
+        .hero-wrap h1 span { color: #93c5fd; }
+        .hero-wrap .lead { color: rgba(255,255,255,.85); max-width: 34rem; }
+        .btn-accent { background: var(--accent); border: 0; color: #ffffff; font-weight: 600; border-radius: 4px; padding: .8rem 1.6rem; }
+        .btn-accent:hover { background: var(--accent-hover); color: #ffffff; }
+        .btn-glass { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 4px; padding: .8rem 1.6rem; font-weight: 500; }
         .btn-glass:hover { background: rgba(255,255,255,.22); color: #fff; }
 
         .pay-card {
-            background: #fff; color: var(--ink); border-radius: 24px; padding: 1.6rem; max-width: 330px;
-            box-shadow: 0 30px 60px rgba(0,0,0,.3); transform: rotate(2deg); margin-left: auto;
+            background: #fff; color: var(--ink); border-radius: 6px; padding: 1.6rem; max-width: 330px;
+            box-shadow: 0 24px 50px rgba(15, 10, 40, .35); transform: rotate(2deg); margin-left: auto;
         }
         .pay-card .plate {
-            display: inline-block; background: #ffe066; border: 2px solid #1c2b33; border-radius: 8px;
-            padding: .15rem .7rem; font-weight: 800; letter-spacing: .08em;
+            display: inline-block; background: #ede9fe; border: 2px solid var(--brand-dark); color: var(--brand-dark);
+            border-radius: 4px; padding: .15rem .7rem; font-weight: 800; letter-spacing: .08em;
         }
         .qr-box svg { width: 100%; height: auto; display: block; }
         .bus { width: 100%; max-width: 330px; display: block; margin: 0 0 .6rem auto; }
 
         section.block { padding: 4.5rem 0; }
         .eyebrow { color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
-        .section-title { font-weight: 800; letter-spacing: -.01em; }
+        .section-title { font-weight: 800; letter-spacing: -.01em; color: var(--brand-dark); }
 
-        .feature { border: 0; border-radius: 20px; background: #f3f8f6; padding: 1.6rem; height: 100%; transition: transform .15s ease, box-shadow .15s ease; }
-        .feature:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(28,43,51,.1); }
+        .feature { border: 1px solid #e2e5ef; border-radius: 6px; background: #f8f9fc; padding: 1.6rem; height: 100%; transition: transform .15s ease, box-shadow .15s ease; }
+        .feature:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(41, 22, 99, .10); }
         .feature .ico {
-            width: 52px; height: 52px; border-radius: 15px; background: var(--brand); color: #fff;
-            display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1rem;
+            width: 48px; height: 48px; border-radius: 6px; background: var(--brand); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1rem;
         }
         .step-num {
-            width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #2b1d00;
-            display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none;
+            width: 42px; height: 42px; border-radius: 4px; background: var(--brand); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none;
         }
-        .dark-band { background: #0d1f1a; color: #fff; }
-        .role-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 1.6rem; height: 100%; }
-        .role-card i { color: var(--accent); font-size: 1.7rem; }
-        .role-card p { color: rgba(255,255,255,.7); margin: 0; }
-        footer { background: #08130f; color: rgba(255,255,255,.6); padding: 1.6rem 0; font-size: .9rem; }
+        .dark-band { background: #140b33; color: #fff; }
+        .dark-band .section-title { color: #fff; }
+        .role-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 1.6rem; height: 100%; }
+        .role-card i { color: #93c5fd; font-size: 1.7rem; }
+        .role-card p { color: rgba(255,255,255,.75); margin: 0; }
+        footer { background: #0d0724; color: rgba(255,255,255,.65); padding: 1.6rem 0; font-size: .9rem; }
+    
     </style>
 </head>
 <body>
@@ -91,7 +101,7 @@
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <div class="mb-3"><span class="badge rounded-pill text-bg-light px-3 py-2"><i class="bi bi-stars me-1"></i>For Nairobi matatu Saccos</span></div>
+                <div class="mb-3"><span class="badge text-bg-light px-3 py-2"><i class="bi bi-stars me-1"></i>For Nairobi matatu Saccos</span></div>
                 <h1>Every fare, split <span>fairly</span>. The moment it is paid.</h1>
                 <p class="lead mt-3 mb-4">
                     Passengers pay the owner's Pochi la Biashara. The system reads each payment, takes the Sacco's fee
@@ -106,12 +116,12 @@
             <div class="col-lg-5">
                 <svg class="bus" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <rect x="8" y="14" width="296" height="86" rx="20" fill="#ffffff"/>
-                    <rect x="8" y="64" width="296" height="14" fill="#f5a524"/>
-                    <rect x="26" y="28" width="46" height="28" rx="6" fill="#bfe3d4"/>
-                    <rect x="82" y="28" width="46" height="28" rx="6" fill="#bfe3d4"/>
-                    <rect x="138" y="28" width="46" height="28" rx="6" fill="#bfe3d4"/>
-                    <rect x="194" y="28" width="46" height="28" rx="6" fill="#bfe3d4"/>
-                    <path d="M252 28h36a8 8 0 0 1 8 8v20h-44z" fill="#bfe3d4"/>
+                    <rect x="8" y="64" width="296" height="14" fill="#3b82f6"/>
+                    <rect x="26" y="28" width="46" height="28" rx="6" fill="#ddd6fe"/>
+                    <rect x="82" y="28" width="46" height="28" rx="6" fill="#ddd6fe"/>
+                    <rect x="138" y="28" width="46" height="28" rx="6" fill="#ddd6fe"/>
+                    <rect x="194" y="28" width="46" height="28" rx="6" fill="#ddd6fe"/>
+                    <path d="M252 28h36a8 8 0 0 1 8 8v20h-44z" fill="#ddd6fe"/>
                     <circle cx="78" cy="102" r="19" fill="#1c2b33"/><circle cx="78" cy="102" r="8" fill="#cbd5d1"/>
                     <circle cx="238" cy="102" r="19" fill="#1c2b33"/><circle cx="238" cy="102" r="8" fill="#cbd5d1"/>
                 </svg>
@@ -149,7 +159,7 @@
     </div>
 </section>
 
-<section class="block" id="how" style="background:#f3f8f6">
+<section class="block" id="how" style="background:#f5f6fa">
     <div class="container">
         <div class="text-center mb-5">
             <div class="eyebrow">How it works</div>
